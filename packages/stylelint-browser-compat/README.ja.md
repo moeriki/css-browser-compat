@@ -68,6 +68,8 @@ export default {
   - ベンダープレフィックス付きの構文を許可します。
   - デフォルトは `true`。
 
+[`severity`](https://stylelint.io/user-guide/configure/#severity) など、stylelint がすべてのルールで共通にサポートするオプションも使えます。
+
 ## 制限事項
 
 [LIMITATIONS.ja.md](./LIMITATIONS.ja.md) を参照してください。

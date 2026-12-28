@@ -68,6 +68,8 @@ The rule name is `plugin/browser-compat`.
   - Allows features with vendor prefix.
   - `true` by default.
 
+The secondary options stylelint supports for every rule, such as [`severity`](https://stylelint.io/user-guide/configure/#severity), also work.
+
 ## Limitations
 
 See [LIMITATIONS.md](./LIMITATIONS.md).

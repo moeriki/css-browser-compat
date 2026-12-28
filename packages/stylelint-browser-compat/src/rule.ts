@@ -12,13 +12,24 @@ export const meta: RuleMeta = {
   url: 'https://github.com/3846masa/css-browser-compat',
 };
 
+// Secondary options stylelint handles itself for every rule. Its own option
+// validation skips them, but a `possible` function receives them as is.
+const SHARED_OPTIONS = new Set(['disableFix', 'message', 'reportDisables', 'severity', 'url']);
+
+function omitSharedOptions(options: unknown) {
+  if (typeof options !== 'object' || options == null) {
+    return options;
+  }
+  return Object.fromEntries(Object.entries(options).filter(([name]) => !SHARED_OPTIONS.has(name)));
+}
+
 const rule: Rule<boolean> = (enabled, passedOptions) => {
   return (postcssRoot, postcssResult) => {
     if (!enabled) {
       return;
     }
 
-    const parseOptionsResult = validateOptions(passedOptions);
+    const parseOptionsResult = validateOptions(omitSharedOptions(passedOptions));
 
     const validOptions = stylelint.utils.validateOptions(postcssResult, ruleName, {
       actual: passedOptions,

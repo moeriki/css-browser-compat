@@ -70,6 +70,27 @@ describe('stylelint adapter', () => {
     expect(invalidOptions.some((warning) => warning.text.includes('Invalid option'))).toBe(true);
   });
 
+  test('accepts the secondary options stylelint shares across all rules', async () => {
+    const result = await lintRaw('a { transform: none; }', {
+      browserslist: 'ie 8',
+      disableFix: true,
+      message: 'custom message',
+      reportDisables: true,
+      severity: 'warning',
+      url: 'https://example.com',
+    });
+    expect(result.results[0]?.invalidOptionWarnings).toEqual([]);
+    expect(result.results[0]?.warnings).not.toEqual([]);
+    expect(result.results[0]?.warnings.every((warning) => warning.severity === 'warning')).toBe(true);
+    expect(result.errored).toBe(false);
+  });
+
+  test('reports unknown options', async () => {
+    const result = await lintRaw('#id { }', { browserlist: 'ie 8', severity: 'warning' });
+    const invalidOptions = result.results[0]?.invalidOptionWarnings ?? [];
+    expect(invalidOptions.some((warning) => warning.text.includes('Invalid option'))).toBe(true);
+  });
+
   test('reports browserslist resolution errors as a warning', async () => {
     const warnings = await lint('#id { }', { browserslist: 'ie 999' });
     expect(warnings?.some((warning) => warning.text.includes('999'))).toBe(true);
